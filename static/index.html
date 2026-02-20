@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple Caller</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: #111827;
+      padding: 30px;
+      border-radius: 10px;
+      width: 320px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: none;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      background: #22c55e;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>📞 Simple Caller</h2>
+
+    <input
+      id="phone"
+      type="text"
+      placeholder="+91XXXXXXXXXX"
+    />
+
+    <button onclick="makeCall()">Call</button>
+
+    <div id="status"></div>
+  </div>
+
+  <script>
+    async function makeCall() {
+      const phone = document.getElementById("phone").value;
+      const status = document.getElementById("status");
+
+      if (!phone.startsWith("+")) {
+        status.innerText = "❌ Use country code (ex: +91...)";
+        return;
+      }
+
+      status.innerText = "📞 Calling...";
+
+      try {
+        const res = await fetch(`/call?to_number=${phone}`, {
+          method: "POST"
+        });
+
+        if (!res.ok) throw new Error("Call failed");
+
+        status.innerText = "✅ Call initiated!";
+      } catch (err) {
+        status.innerText = "❌ Call failed";
+      }
+    }
+  </script>
+
+</body>
+</html>
